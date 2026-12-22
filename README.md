@@ -7,3 +7,6 @@ repository and publish again.
 Open it at https://brianmapes.github.io/ace/
 
 User guide: [USER-GUIDE.md](USER-GUIDE.md)
+
+Build, curate and share your own ACE: [DEVELOPER-MANUAL.md](DEVELOPER-MANUAL.md)
+(session file format: [session-format.md](session-format.md))
