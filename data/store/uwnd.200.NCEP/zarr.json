@@ -1,0 +1,26 @@
+{
+  "attributes": {
+    "name": "uwnd.200.NCEP",
+    "var": "uwnd",
+    "units": "m/s",
+    "source": "uwnd.200.NCEP.day.ltm.nc",
+    "nlat": 73,
+    "nlon": 144,
+    "lat_range": [
+      -90.0,
+      90.0
+    ],
+    "lon_range": [
+      0.0,
+      357.5
+    ],
+    "input_times": 365,
+    "n_peaks": 376149,
+    "minsig": 0.8,
+    "idl_compat": false,
+    "built": "2026-12-21T17:20:43",
+    "aceprep_version": "0.1.0"
+  },
+  "zarr_format": 3,
+  "node_type": "group"
+}

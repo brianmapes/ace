@@ -1,0 +1,356 @@
+{
+ "datasets": [
+  {
+   "name": "olr.0.NOAA",
+   "var": "olr",
+   "units": "W/m^2",
+   "source": "olr.0.NOAA.day.ltm.nc",
+   "nlat": 73,
+   "nlon": 144,
+   "lat_range": [
+    -90.0,
+    90.0
+   ],
+   "lon_range": [
+    0.0,
+    357.5
+   ],
+   "input_times": 365,
+   "n_peaks": 338016,
+   "minsig": 0.8,
+   "idl_compat": false,
+   "built": "2026-12-21T20:16:39",
+   "aceprep_version": "0.1.0"
+  },
+  {
+   "name": "precip.0.CMAP",
+   "var": "precip",
+   "units": "cm/day",
+   "source": "precip.0.CMAP.pentad.ltm.nc",
+   "nlat": 72,
+   "nlon": 144,
+   "lat_range": [
+    -88.75,
+    88.75
+   ],
+   "lon_range": [
+    1.25,
+    358.75
+   ],
+   "input_times": 73,
+   "n_peaks": 565095,
+   "minsig": 0.8,
+   "idl_compat": false,
+   "built": "2026-12-21T17:20:58",
+   "aceprep_version": "0.1.0"
+  },
+  {
+   "name": "air.0.NCEP",
+   "var": "air",
+   "units": "degC",
+   "source": "air.0.NCEP.day.ltm.nc",
+   "nlat": 73,
+   "nlon": 144,
+   "lat_range": [
+    -90.0,
+    90.0
+   ],
+   "lon_range": [
+    0.0,
+    357.5
+   ],
+   "input_times": 365,
+   "n_peaks": 317694,
+   "minsig": 0.8,
+   "idl_compat": false,
+   "built": "2026-12-21T20:19:05",
+   "aceprep_version": "0.1.0"
+  },
+  {
+   "name": "slp.0.NCEP",
+   "var": "slp",
+   "units": "millibars",
+   "source": "slp.0.NCEP.day.ltm.nc",
+   "nlat": 73,
+   "nlon": 144,
+   "lat_range": [
+    -90.0,
+    90.0
+   ],
+   "lon_range": [
+    0.0,
+    357.5
+   ],
+   "input_times": 365,
+   "n_peaks": 369096,
+   "minsig": 0.8,
+   "idl_compat": false,
+   "built": "2026-12-21T20:16:56",
+   "aceprep_version": "0.1.0"
+  },
+  {
+   "name": "vwnd.0.NCEP",
+   "var": "vwnd",
+   "units": "m/s",
+   "source": "vwnd.0.NCEP.day.ltm.nc",
+   "nlat": 73,
+   "nlon": 144,
+   "lat_range": [
+    -90.0,
+    90.0
+   ],
+   "lon_range": [
+    0.0,
+    357.5
+   ],
+   "input_times": 365,
+   "n_peaks": 369760,
+   "minsig": 0.8,
+   "idl_compat": false,
+   "built": "2026-12-21T20:19:21",
+   "aceprep_version": "0.1.0"
+  },
+  {
+   "name": "uwnd.850.NCEP",
+   "var": "uwnd",
+   "units": "m/s",
+   "source": "uwnd.850.NCEP.day.ltm.nc",
+   "nlat": 73,
+   "nlon": 144,
+   "lat_range": [
+    -90.0,
+    90.0
+   ],
+   "lon_range": [
+    0.0,
+    357.5
+   ],
+   "input_times": 365,
+   "n_peaks": 375660,
+   "minsig": 0.8,
+   "idl_compat": false,
+   "built": "2026-12-21T20:17:12",
+   "aceprep_version": "0.1.0"
+  },
+  {
+   "name": "uwnd.500.NCEP",
+   "var": "uwnd",
+   "units": "m/s",
+   "source": "uwnd.500.NCEP.day.ltm.nc",
+   "nlat": 73,
+   "nlon": 144,
+   "lat_range": [
+    -90.0,
+    90.0
+   ],
+   "lon_range": [
+    0.0,
+    357.5
+   ],
+   "input_times": 365,
+   "n_peaks": 388144,
+   "minsig": 0.8,
+   "idl_compat": false,
+   "built": "2026-12-21T20:18:32",
+   "aceprep_version": "0.1.0"
+  },
+  {
+   "name": "uwnd.200.NCEP",
+   "var": "uwnd",
+   "units": "m/s",
+   "source": "uwnd.200.NCEP.day.ltm.nc",
+   "nlat": 73,
+   "nlon": 144,
+   "lat_range": [
+    -90.0,
+    90.0
+   ],
+   "lon_range": [
+    0.0,
+    357.5
+   ],
+   "input_times": 365,
+   "n_peaks": 376149,
+   "minsig": 0.8,
+   "idl_compat": false,
+   "built": "2026-12-21T17:20:43",
+   "aceprep_version": "0.1.0"
+  },
+  {
+   "name": "vwnd.200.NCEP",
+   "var": "vwnd",
+   "units": "m/s",
+   "source": "vwnd.200.NCEP.day.ltm.nc",
+   "nlat": 73,
+   "nlon": 144,
+   "lat_range": [
+    -90.0,
+    90.0
+   ],
+   "lon_range": [
+    0.0,
+    357.5
+   ],
+   "input_times": 365,
+   "n_peaks": 385005,
+   "minsig": 0.8,
+   "idl_compat": false,
+   "built": "2026-12-21T20:18:49",
+   "aceprep_version": "0.1.0"
+  },
+  {
+   "name": "hgt.500.NCEP",
+   "var": "hgt",
+   "units": "m",
+   "source": "hgt.500.NCEP.day.ltm.nc",
+   "nlat": 73,
+   "nlon": 144,
+   "lat_range": [
+    -90.0,
+    90.0
+   ],
+   "lon_range": [
+    0.0,
+    357.5
+   ],
+   "input_times": 365,
+   "n_peaks": 391082,
+   "minsig": 0.8,
+   "idl_compat": false,
+   "built": "2026-12-21T20:18:16",
+   "aceprep_version": "0.1.0"
+  },
+  {
+   "name": "psi.850.NCEP",
+   "var": "psi",
+   "units": "m/s",
+   "source": "psi.850.NCEP.day.ltm.nc",
+   "nlat": 73,
+   "nlon": 144,
+   "lat_range": [
+    -90.0,
+    90.0
+   ],
+   "lon_range": [
+    0.0,
+    357.5
+   ],
+   "input_times": 365,
+   "n_peaks": 376236,
+   "minsig": 0.8,
+   "idl_compat": false,
+   "built": "2026-12-21T20:18:00",
+   "aceprep_version": "0.1.0"
+  },
+  {
+   "name": "psi.200.NCEP",
+   "var": "psi",
+   "units": "m/s",
+   "source": "psi.200.NCEP.day.ltm.nc",
+   "nlat": 73,
+   "nlon": 144,
+   "lat_range": [
+    -90.0,
+    90.0
+   ],
+   "lon_range": [
+    0.0,
+    357.5
+   ],
+   "input_times": 365,
+   "n_peaks": 377115,
+   "minsig": 0.8,
+   "idl_compat": false,
+   "built": "2026-12-21T20:17:44",
+   "aceprep_version": "0.1.0"
+  },
+  {
+   "name": "chi.200.NCEP",
+   "var": "chi",
+   "units": "m/s",
+   "source": "chi.200.NCEP.day.ltm.nc",
+   "nlat": 73,
+   "nlon": 144,
+   "lat_range": [
+    -90.0,
+    90.0
+   ],
+   "lon_range": [
+    0.0,
+    357.5
+   ],
+   "input_times": 365,
+   "n_peaks": 343695,
+   "minsig": 0.8,
+   "idl_compat": false,
+   "built": "2026-12-21T20:17:28",
+   "aceprep_version": "0.1.0"
+  },
+  {
+   "name": "insol.0.AD2000",
+   "var": "insol",
+   "units": "W/m^2",
+   "source": "insol.0.AD2000.day.ltm.nc",
+   "nlat": 73,
+   "nlon": 144,
+   "lat_range": [
+    -90.0,
+    90.0
+   ],
+   "lon_range": [
+    0.0,
+    357.5
+   ],
+   "input_times": 365,
+   "n_peaks": 157392,
+   "minsig": 0.8,
+   "idl_compat": false,
+   "built": "2026-12-21T23:44:04",
+   "aceprep_version": "0.1.0"
+  },
+  {
+   "name": "insol.0.LGM",
+   "var": "insol",
+   "units": "W/m^2",
+   "source": "insol.0.LGM.day.ltm.nc",
+   "nlat": 73,
+   "nlon": 144,
+   "lat_range": [
+    -90.0,
+    90.0
+   ],
+   "lon_range": [
+    0.0,
+    357.5
+   ],
+   "input_times": 365,
+   "n_peaks": 156096,
+   "minsig": 0.8,
+   "idl_compat": false,
+   "built": "2026-12-21T23:44:14",
+   "aceprep_version": "0.1.0"
+  },
+  {
+   "name": "insol.0.LGMdiff",
+   "var": "insol",
+   "units": "W/m^2",
+   "source": "insol.0.LGMdiff.day.ltm.nc",
+   "nlat": 73,
+   "nlon": 144,
+   "lat_range": [
+    -90.0,
+    90.0
+   ],
+   "lon_range": [
+    0.0,
+    357.5
+   ],
+   "input_times": 365,
+   "n_peaks": 144720,
+   "minsig": 0.8,
+   "idl_compat": false,
+   "built": "2026-12-21T23:44:25",
+   "aceprep_version": "0.1.0"
+  }
+ ]
+}

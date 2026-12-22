@@ -1,0 +1,10 @@
+{
+ "about": "Published edition 'starter' (aceprep publish). Data sources, tried in order.",
+ "publicUrl": "https://brianmapes.github.io/ace/",
+ "sources": [
+  {
+   "name": "ACE library",
+   "url": "data/store"
+  }
+ ]
+}

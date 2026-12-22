@@ -1,0 +1,58 @@
+{
+  "shape": [
+    5,
+    73,
+    144
+  ],
+  "data_type": "float32",
+  "chunk_grid": {
+    "name": "regular",
+    "configuration": {
+      "chunk_shape": [
+        5,
+        73,
+        144
+      ]
+    }
+  },
+  "chunk_key_encoding": {
+    "name": "default",
+    "configuration": {
+      "separator": "/"
+    }
+  },
+  "fill_value": "NaN",
+  "codecs": [
+    {
+      "name": "bytes",
+      "configuration": {
+        "endian": "little"
+      }
+    },
+    {
+      "name": "gzip",
+      "configuration": {
+        "level": 5
+      }
+    }
+  ],
+  "attributes": {
+    "units": "m/s",
+    "coef_order": [
+      "mean",
+      "a1",
+      "b1",
+      "a2",
+      "b2"
+    ],
+    "description": "fit(t) = mean + a1 cos(wt) + b1 sin(wt) + a2 cos(2wt) + b2 sin(2wt), w = 2 pi/365, t = day index 0..364 (0 = Jan 1). Full amplitudes."
+  },
+  "dimension_names": [
+    "coef",
+    "lat",
+    "lon"
+  ],
+  "zarr_format": 3,
+  "node_type": "array",
+  "storage_transformers": []
+}

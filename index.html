@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%231f5fa8%22/%3E%3Cpath d=%22M2 11 C5 11 6 4 9 4 S12 9 14 8%22 stroke=%22white%22 stroke-width=%221.8%22 fill=%22none%22/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACE: Annual Cycle Explorer</title>
+<link rel="stylesheet" href="css/ace.css">
+</head>
+<body>
+<header id="controls">
+  <span class="brand" title="Annual Cycle Explorer">ACE</span>
+  <button id="btn-sessions" aria-expanded="false" aria-controls="drawer" title="Saved views: the published library and your workspace">☰ Sessions</button>
+  <button id="btn-save" title="Save this view, with a title and notes">Save view…</button>
+  <button id="btn-link" title="Copy a link to exactly this view">Copy link</button>
+  <button id="btn-figure" title="Save chosen panels as a publication figure (SVG or PNG) that carries its own link">Figure…</button>
+  <span class="popwrap"><button id="btn-openwith" title="Open this view with another dataset in a new tab (for comparisons)">Open with…</button>
+    <div id="openwith" class="popover" hidden></div></span>
+  <span class="sep"></span>
+  <label title="Data source (reanalysis, observations or model)">Source <select id="pick-source"></select></label>
+  <label title="Physical field">Field <select id="pick-field"></select></label>
+  <label title="Level in hPa; 0 means surface or column-integrated">Level <select id="pick-level"></select></label>
+  <label title="What the map shows">Display <select id="pick-disp"></select></label>
+  <label title="Harmonics removed to leave the HF (high-frequency) component that the wavelet analyses">Fit
+    <select id="pick-nharm"><option value="2">annual + semiannual</option><option value="1">annual only</option></select></label>
+  <span id="onset-ctl" hidden>
+    <label title="Which wavelet event to map: rise = steepest increase, fall = steepest decrease, crest = local maximum, dip = local minimum">event
+      <select id="pick-kind"><option>rise</option><option>fall</option><option>crest</option><option>dip</option></select></label>
+    <label title="Range of wavelet periods (days) whose events are mapped">periods <input id="band-lo" type="number" min="10" max="180" step="1"> –
+      <input id="band-hi" type="number" min="10" max="180" step="1"> d</label>
+    <label title="Background: weak events fade toward this colour">bg
+      <select id="pick-bg"><option value="white">white</option><option value="black">black</option></select></label>
+  </span>
+  <span class="sep"></span>
+  <label title="Centre day of the time interval">Interval <input id="int-centre" type="number" min="0" max="364" step="1"></label>
+  <label title="Length of the interval in days">± span <input id="int-span" type="number" min="1" max="365" step="1"></label>
+  <span id="int-label" class="muted"></span>
+  <label title="First day shown on the time axes">year from
+    <select id="pick-t0"><option value="0">1 Jan</option><option value="181">1 Jul</option></select></label>
+  <label title="Significance index I_sig: a screening aid against red noise, not a p-value. Events at or above this are shown.">peaks I<sub>sig</sub> ≥
+    <select id="pick-sig"><option>0.8</option><option>0.9</option><option>0.95</option><option>0.99</option></select></label>
+  <span class="sep"></span>
+  <label title="Map projection">Map
+    <select id="pick-proj"><option value="ll">Lat–lon</option><option value="np">North polar</option><option value="sp">South polar</option></select></label>
+  <label title="Longitude at the centre of the map">centre <select id="pick-lonc">
+    <option value="0">0°</option><option value="90">90°E</option><option value="180">180°</option><option value="270">90°W</option></select></label>
+  <button id="btn-fullmap" title="Zoom the map back out (or double-click the map)">⤢ full map</button>
+  <span class="grow"></span>
+  <span id="status" class="muted" aria-live="polite"></span>
+  <a id="lnk-help" class="hbtn" href="help.html" target="_blank" rel="noopener" title="Help (opens in a new tab; key ?)">Help</a>
+  <button id="btn-about" title="About ACE, its data and how to cite it">About</button>
+</header>
+<div id="resume" class="notice" hidden></div>
+<div id="sessionbar" hidden></div>
+<aside id="drawer" hidden aria-label="Sessions">
+  <div class="drawer-head">
+    <input id="drawer-search" type="search" placeholder="Search titles, notes, folders, datasets…" aria-label="Search sessions">
+    <button id="drawer-close" class="mini" title="Close (Esc)">×</button>
+  </div>
+  <div class="drawer-tools">
+    <button id="btn-import" title="Bring in .ace.json files (you can also drop them onto the page)">Import…</button>
+    <input id="import-file" type="file" accept=".json,application/json,.png,.svg" multiple hidden>
+    <button id="btn-select" title="Tick sessions to export them">Select…</button>
+    <span id="select-tools" hidden>
+      <span id="sel-count" class="muted small"></span>
+      <button id="btn-export-sel" title="Download the ticked sessions as one file">Export…</button>
+      <button id="btn-export-lib" title="Choose library folders for the ticked sessions and download them for publishing">Export for library…</button>
+    </span>
+  </div>
+  <div id="drawer-list"></div>
+  <p class="small muted drawer-foot">Sessions are plain <code>.ace.json</code> text files: export them to keep, email or publish them.
+    Cmd/Ctrl-click a title to open it in a new tab.</p>
+</aside>
+
+<dialog id="dlg-about" aria-labelledby="about-title">
+  <form method="dialog">
+    <h3 id="about-title">ACE: the Annual Cycle Explorer</h3>
+    <div id="about-body"></div>
+    <div class="buttons"><a href="help.html" target="_blank" rel="noopener">Help</a><button class="primary">Close</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg-save">
+  <form method="dialog">
+    <h3 id="save-heading">Save this view</h3>
+    <label>Title <input id="save-title" required></label>
+    <label>Folder <input id="save-folder" list="folder-options" placeholder="e.g. Monsoons/Asia (use / for sub-folders)"></label>
+    <datalist id="folder-options"></datalist>
+    <label>Author <input id="save-author" placeholder="your name (optional)"></label>
+    <label>Notes <textarea id="save-notes" rows="8" placeholder="What to look at, why it matters, references… (*italic*, **bold**, [links](https://…))"></textarea></label>
+    <label id="save-update-row" class="check"><input type="checkbox" id="save-update"> Update “<span id="save-update-title"></span>” instead of saving a new session</label>
+    <label id="save-state-row" class="check"><input type="checkbox" id="save-state"> Also replace its view with the current view</label>
+    <div class="buttons">
+      <button id="save-ws" class="primary">Save to workspace</button>
+      <button id="save-file" title="Save to the workspace and download it as a file">Save and download file</button>
+      <button id="save-cancel">Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-import">
+  <form method="dialog">
+    <h3>Import sessions</h3>
+    <p class="small muted">They go into this browser's workspace. Unknown fields are kept.</p>
+    <p id="imp-errors" class="warn small"></p>
+    <div class="scroll"><table><thead><tr><th></th><th>Title</th><th>Author</th><th>Folder</th><th>Dataset</th><th>Already have it?</th></tr></thead>
+      <tbody id="imp-rows"></tbody></table></div>
+    <label>Put them under folder (optional) <input id="imp-folder" placeholder="e.g. From colleagues/Smith 2027"></label>
+    <div class="buttons"><button id="imp-ok" class="primary">Import</button><button id="imp-cancel">Cancel</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg-library">
+  <form method="dialog">
+    <h3>Export for library</h3>
+    <p class="small muted">Choose the library folder for each session (newcomers see “Start here” first).
+      The download is ready for <code>aceprep sessions add</code>.</p>
+    <label>Set all to <input id="lib-all" list="folder-options-lib" placeholder="folder"></label>
+    <datalist id="folder-options-lib"></datalist>
+    <div class="scroll"><table><thead><tr><th>Title</th><th>Library folder</th></tr></thead><tbody id="lib-rows"></tbody></table></div>
+    <div class="buttons"><button id="lib-ok" class="primary">Download</button><button id="lib-cancel">Cancel</button></div>
+  </form>
+</dialog>
+
+<main id="layout">
+  <section id="panel-map" class="panel">
+    <div class="panel-body" id="map"></div>
+    <a class="qhelp" href="help.html#map" target="_blank" rel="noopener" title="Help: the map" aria-label="Help: the map">?</a>
+    <div class="readout" id="map-readout">Drag on the map to choose a box · shift-drag or wheel to zoom · double-click to zoom out</div>
+  </section>
+  <div class="divider v" data-split="cols" title="Drag to resize"></div>
+  <section id="panel-right" class="panel">
+    <div class="panel-body" id="series"></div>
+    <div class="divider h inner" data-split="right" title="Drag to resize"></div>
+    <div class="panel-body" id="wavelet"></div>
+    <a class="qhelp" href="help.html#series" target="_blank" rel="noopener" title="Help: time series and wavelet" aria-label="Help: time series and wavelet">?</a>
+    <div class="readout" id="ts-readout">Drag across the time series or wavelet to choose an interval · shift-drag or wheel to zoom time · double-click to zoom out</div>
+  </section>
+  <div class="divider h" data-split="rows" title="Drag to resize"></div>
+  <section id="panel-tabs" class="panel">
+    <a class="qhelp top" href="help.html#tabs" target="_blank" rel="noopener" title="Help: lower tabs" aria-label="Help: lower tabs">?</a>
+    <nav class="tabs" role="tablist" id="tabbar"></nav>
+    <div class="panel-body" id="tabbody"></div>
+  </section>
+</main>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
